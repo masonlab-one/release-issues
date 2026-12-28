@@ -1,0 +1,28 @@
+name: Release-aware issues
+description: Labels issues by type and area, and closes each one only when the release with its fix is published.
+author: MasonLab
+branding:
+  icon: tag
+  color: green
+inputs:
+  token:
+    description: Token that labels, comments on and closes issues. Needs issues write, contents read, pull-requests read and actions read.
+    default: ${{ github.token }}
+  config-file:
+    description: Path of the JSON config on the default branch. Without it, one release is built from the inputs below.
+    default: .github/release-issues.json
+  release-workflow:
+    description: File name of the workflow that publishes, when there is no config file.
+    default: release.yml
+  tag-prefix:
+    description: What release tags start with, when there is no config file.
+    default: v
+  publish-job:
+    description: Name of the job that publishes, when there is no config file. Empty means the whole run has to succeed.
+    default: ""
+  comment-author:
+    description: Login the token comments as. Only its own comments count as records. Change it when the token isn't the workflow's own.
+    default: github-actions[bot]
+runs:
+  using: node24
+  main: src/main.mjs

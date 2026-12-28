@@ -1,0 +1,3 @@
+{
+  "releases": [{ "workflow": "release.yml", "tagPrefix": "v", "publishJob": "major-tag" }]
+}

@@ -1,0 +1,24 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  # The job name is the required status check in the branch ruleset: keep it `node`.
+  node:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: README links the docs site
+        run: |
+          grep -qF "https://docs.masonlab.one/packages/release-issues/" README.md || { echo "::error::README.md must link https://docs.masonlab.one/packages/release-issues/"; exit 1; }
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm test
+      - name: Check the workflows
+        run: docker run --rm -v "$PWD:/repo" --workdir /repo rhysd/actionlint:1.7.12 -color
+      # The action itself, from this commit: it must load its config and exit cleanly on an event it doesn't handle.
+      - uses: ./
