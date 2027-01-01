@@ -3,6 +3,7 @@ import { test } from 'node:test';
 import { areasOf } from '../src/areas-of.mjs';
 import { fixedIssues } from '../src/fixed-issues.mjs';
 import { formAnswer } from '../src/form-answer.mjs';
+import { isPrerelease } from '../src/is-prerelease.mjs';
 import { typeOf } from '../src/type-of.mjs';
 import { repositories } from './config-for.mjs';
 
@@ -88,4 +89,13 @@ test('tells the packages of one family apart', () => {
   assert.deepEqual(areas('problem-details', '@masonlab/problem-details'), ['core']);
   assert.deepEqual(areas('problem-details', 'masonlab_problem_details_http'), ['dart-http']);
   assert.deepEqual(areas('dataport', 'MasonLab.DataPort.Excel.Templates'), ['excel']);
+});
+
+test('tells a pre-release tag from a final one', () => {
+  for (const tag of ['v1.2.0-preview.1', 'npm-v1.2.0-rc.1', 'acme_widgets_dio-v1.2.0-beta', 'py-v1.2.0b1', 'py-v1.2.0rc1', 'py-v1.2.0.dev3']) {
+    assert.ok(isPrerelease(tag), tag);
+  }
+  for (const tag of ['v1.2.0', 'npm-v1.2.0', 'acme_widgets_dio-v1.2.0', 'v1.2.0+build-5', 'py-v1.2.0.post1', '2027-01-05', 'v3', 'v1.2.3.4']) {
+    assert.ok(!isPrerelease(tag), tag);
+  }
 });

@@ -35,3 +35,7 @@ npm test
    Marketplace**.
 3. The `release` workflow runs the tests and moves the major tag (`v0`) to the new release, after the `release`
    environment's approval.
+
+To try a version first, tag `v0.2.0-preview.1`, or `v0.2.0-rc.1` when only fixes will follow, and tick **Set as a
+pre-release**. The major tag stays where it is, so only workflows that name the new tag get it. The
+[release check](https://github.com/masonlab-one/.github/tree/main/release-check) refuses any other name.

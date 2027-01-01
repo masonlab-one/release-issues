@@ -50,6 +50,12 @@ When a run of the release workflow completes for a pushed tag that starts with t
 
 A run for a pull request, a branch, or another workflow's tag changes nothing.
 
+### Previews and release candidates
+
+A pre-release closes nothing, because most people don't install one. The issue keeps `status: awaiting release` until
+the final release, which contains the same commits. These count as pre-releases: a hyphen after the version, as in
+`v1.2.0-preview.1`, and Python's `1.2.0b1`, `1.2.0rc1` and `1.2.0.dev1`.
+
 ## Milestones
 
 If a milestone is named after the version (`1.2.0` or `v1.2.0`), or after the whole tag (`npm-v0.3.0`), the released

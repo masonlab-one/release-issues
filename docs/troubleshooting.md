@@ -14,6 +14,7 @@ Check the run log of the action for the release run. It says why:
 
 - "v1.2.0 was not published": the publish job didn't succeed, or `publish-job` doesn't match its name. A job inside a
   reusable workflow is named `<calling job> / <job name>`.
+- "v1.2.0-rc.1 is a pre-release": its issues close with the final release, `v1.2.0`.
 - "no fix commit recorded": the issue has `status: awaiting release` but no fix comment from the action, for example
   because someone added the label by hand. Link a fix, or close it yourself.
 - "no area label says which package it is about": with several releases, add the area label. The next release of
