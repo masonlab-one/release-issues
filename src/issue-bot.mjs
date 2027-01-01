@@ -1,5 +1,6 @@
 import { areasOf } from './areas-of.mjs';
 import { fixedIssues } from './fixed-issues.mjs';
+import { isPrerelease } from './is-prerelease.mjs';
 import { typeOf } from './type-of.mjs';
 
 const types = ['bug', 'enhancement', 'documentation', 'question'];
@@ -134,6 +135,11 @@ export class IssueBot {
     if (run.event !== 'push' || !tag) return;
     const release = this.config.releases.find((entry) => entry.workflow === file && tag.startsWith(entry.tagPrefix));
     if (!release) return;
+    // Most people can't install the fix yet. The final release has it too, and closes the issue then.
+    if (isPrerelease(tag)) {
+      this.log(`${tag} is a pre-release, so its issues keep waiting for the final release`);
+      return;
+    }
     if (!(await this.wasPublished(run, release))) {
       this.log(`${tag} was not published`);
       return;

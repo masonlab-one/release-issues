@@ -1,4 +1,7 @@
 name: release
+# A tag such as v0.2.0 on main releases the action: workflows that use `masonlab-one/release-issues@v0` follow the major
+# tag, and this moves it. A preview (v0.2.0-preview.1) or release candidate (v0.2.0-rc.1) never moves it: whoever wants to
+# try one names its tag.
 on:
   push:
     tags: ["v*"]
@@ -7,20 +10,25 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-latest
+    outputs:
+      prerelease: ${{ steps.release.outputs.prerelease }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      # The name, the branch, the changelog and the GitHub release. The rules:
+      # https://github.com/masonlab-one/.github/tree/main/release-check
+      - uses: masonlab-one/.github/release-check@main
+        id: release
       - uses: actions/setup-node@v7
         with:
           node-version: 24
       - run: npm test
-      - name: Tag matches the changelog
-        run: |
-          version="${GITHUB_REF_NAME#v}"
-          grep -q "^## \[$version\]" CHANGELOG.md || { echo "::error::CHANGELOG.md has no section for $version"; exit 1; }
 
-  # Workflows that use `masonlab-one/release-issues@v0` follow this tag, so moving it is the release.
   major-tag:
     needs: verify
+    # Only the word "false" moves the tag, so a missing answer doesn't.
+    if: needs.verify.outputs.prerelease == 'false'
     runs-on: ubuntu-latest
     environment: release
     permissions:
